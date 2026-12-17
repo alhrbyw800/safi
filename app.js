@@ -36,6 +36,7 @@ const AR = {
   K: { location: 'موقع التصوير', make: 'الشركة المصنّعة', model: 'موديل الجوال', device: 'اسم الجوال', os: 'نسخة النظام', software: 'البرنامج', date: 'وقت التصوير', author: 'اسم صاحب المقطع', title: 'العنوان', comment: 'ملاحظة', thumbnail: 'صورة مصغّرة من مقطعك', xmp: 'بيانات تحرير (XMP)', place: 'اسم المكان', other: 'بيانات ثانية' },
   locHint: 'دقته تكفي يوصل لبيتك', thumbHint: 'لقطة من المقطع محفوظة داخل الملف', hiddenHint: 'محفوظة بمكان «فاضي» ما تشوفه أغلب الأدوات',
   T: {
+    up: ['ارفع الدقة والفريمات', 'حوّل مقطعك لـ4K أو ضاعف فريماته، عشان تيك توك يعطيه جودة أعلى.'],
     mute: ['شيل الصوت', 'نسخة صامتة من مقطعك، بنفس الجودة.'],
     mov: ['حوّل MOV إلى MP4', 'تغيير نوع الملف بس، بدون ضغط ولا انتظار.'],
     frame: ['صورة من المقطع', 'اختر أي لحظة واحفظها صورة بدقتها الكاملة. تنفع غلاف.'],
@@ -108,6 +109,7 @@ const EN = {
   K: { location: 'Shooting location', make: 'Manufacturer', model: 'Phone model', device: 'Phone name', os: 'OS version', software: 'Software', date: 'Shooting time', author: 'Owner name', title: 'Title', comment: 'Comment', thumbnail: 'Thumbnail of your clip', xmp: 'Editing data (XMP)', place: 'Place name', other: 'Other data' },
   locHint: 'Precise enough to find your home', thumbHint: 'A still from the clip stored inside the file', hiddenHint: 'Stored in an “empty” area most tools never read',
   T: {
+    up: ['Upscale & boost fps', 'Turn your clip into 4K or double its frame rate, so TikTok gives it higher quality.'],
     mute: ['Remove audio', 'A silent copy at the same quality.'],
     mov: ['MOV to MP4', 'Changes the file type only. No compression, no wait.'],
     frame: ['Frame to image', 'Pick any moment and save it at full resolution. Great for covers.'],
@@ -397,7 +399,7 @@ handlers.clean = async files => {
 };
 
 /* ================= ٤. أدوات ================= */
-const TOOLS = { mute: 'i-mute', mov: 'i-swap', frame: 'i-image', safe: 'i-safe' };
+const TOOLS = { up: 'i-hd', mute: 'i-mute', mov: 'i-swap', frame: 'i-image', safe: 'i-safe' };
 let activeTool = null;
 function renderTools() {
   $('#toolGrid').innerHTML = Object.keys(TOOLS).map(k => `<button class="tool" data-t="${k}" aria-pressed="${activeTool === k}"><span class="ic">${icon(TOOLS[k])}</span><span><b>${L.T[k][0]}</b><small>${L.T[k][1]}</small></span></button>`).join('');
@@ -414,7 +416,8 @@ handlers.tools = async files => {
   const file = files[0], o = $('#toolStage .tout');
   o.innerHTML = busyBar();
   try {
-    if (activeTool === 'mute') { const r = await SafiTools.removeAudio(file); o.innerHTML = `<div class="result">${L.muteDone}</div>`; o.appendChild(resultActions(r.blob, outName(file, '_silent'))); }
+    if (activeTool === 'up') await upTool(file, o);
+    else if (activeTool === 'mute') { const r = await SafiTools.removeAudio(file); o.innerHTML = `<div class="result">${L.muteDone}</div>`; o.appendChild(resultActions(r.blob, outName(file, '_silent'))); }
     else if (activeTool === 'mov') { const r = await SafiTools.movToMp4(file); if (r.already) o.innerHTML = `<div class="result info">${L.movAlready}</div>`; else { o.innerHTML = `<div class="result">${L.movDone}</div>`; o.appendChild(resultActions(r.blob, outName(file, ''))); } }
     else if (activeTool === 'frame') frameTool(file, o);
     else if (activeTool === 'safe') safeTool(file, o);
@@ -494,6 +497,49 @@ function safeTool(file, o) {
     ctl.querySelector('.fl').onchange = e => { opt.flip = e.target.checked; draw(); };
     draw(); wrap.append(s); o.append(ctl, wrap, note);
   });
+}
+
+const UPT = {
+  ar: { res: 'الدقة الناتجة', keep: 'نفس الدقة', fps2: 'ضاعف الفريمات (مزج بين كل إطارين)', start: 'ابدأ', cancel: 'إلغاء', working: p => `أعيد ترميز الفيديو… ${p}٪`,
+    done: (w, h, f, s) => `<b>جاهز.</b> <bdi>${w}×${h}</bdi> بـ${f} فريم، خلال ${s} ثانية. الصوت الأصلي منقول كما هو.`, toPrep: 'جهّزه لتيك توك الحين',
+    honest: 'للعلم: رفع الدقة ما يخترع تفاصيل جديدة. فايدته إن تيك توك يعطي مقاطع 4K بيانات أكثر، فتطلع أنظف بعد ضغطهم. والفريمات الزايدة ممزوجة من الإطارات الأصلية، فالحركة السريعة ممكن تطلع ناعمة شوي.',
+    hdr: 'مقطعك HDR، وإعادة الترميز هنا تطلعه بألوان عادية. لو تبي HDR استخدم «جهّز» مباشرة بدون رفع.', nowc: 'متصفحك ما يدعم إعادة الترميز. استخدم كروم أو إيدج حديث على الكمبيوتر.',
+    E: { encsize: 'جهازك ما يقدر يرمّز هالحجم. جرّب دقة أقل.', decoder: 'متصفحك ما يقدر يفك ترميز هالمقطع.', codecfail: 'صار خطأ أثناء الترميز. جرّب دقة أقل.', aborted: 'انلغى.', novideo: 'ما فيه فيديو بالملف.', codec: 'ترميز الفيديو غير مدعوم.', nowebcodecs: 'متصفحك ما يدعم إعادة الترميز.', audio: 'ما قدرت أنقل صوت المقطع، فوقفت بدل ما أطلع لك ملف بدون صوت.' } },
+  en: { res: 'Output resolution', keep: 'Same resolution', fps2: 'Double the frame rate (blend between frames)', start: 'Start', cancel: 'Cancel', working: p => `Re-encoding… ${p}%`,
+    done: (w, h, f, s) => `<b>Done.</b> ${w}×${h} at ${f} fps, in ${s} s. Original audio copied unchanged.`, toPrep: 'Prepare for TikTok now',
+    honest: 'Note: upscaling does not invent new detail. It helps because TikTok gives 4K uploads more bitrate, so they look cleaner after compression. Extra frames are blended from the originals, so fast motion may look slightly soft.',
+    hdr: 'Your clip is HDR, and re-encoding here outputs standard colour. For HDR, use “Prepare” directly without upscaling.', nowc: 'Your browser can’t re-encode. Use a recent desktop Chrome or Edge.',
+    E: { encsize: 'Your device can’t encode this size. Try a lower resolution.', decoder: 'Your browser can’t decode this clip.', codecfail: 'An error happened while encoding. Try a lower resolution.', aborted: 'Cancelled.', novideo: 'No video in the file.', codec: 'Unsupported video codec.', nowebcodecs: 'Your browser can’t re-encode.', audio: 'I couldn’t copy the clip’s audio, so I stopped instead of giving you a silent file.' } },
+};
+async function upTool(file, o) {
+  const T = UPT[lang];
+  if (!('VideoEncoder' in window)) { o.innerHTML = `<div class="result err">${T.nowc}</div>`; return; }
+  const st = await HDCore.load(file), i = st.info, sh = Math.min(i.dispW, i.dispH);
+  const opts = [2160, 1440].filter(h => h > sh);
+  o.innerHTML = `${chipsHTML(i)}
+    <div class="sel"><span>${T.res}:</span><select class="uph">${opts.map(h => `<option value="${h}">${h === 2160 ? '4K (2160p)' : '1440p'}</option>`).join('')}<option value="0">${T.keep} (${sh}p)</option></select></div>
+    <label class="sel"><input type="checkbox" class="upf" ${i.fps >= 90 ? 'disabled' : ''}> ${T.fps2} <bdi class="num">(${Math.round(i.fps)} → ${Math.round(i.fps * 2)})</bdi></label>
+    ${i.hdr ? `<div class="result info">${T.hdr}</div>` : ''}
+    <p class="fmeta" style="margin-top:10px">${T.honest}</p>
+    <div class="row"><button class="go up-go">${icon('i-up')}<span>${T.start}</span></button><button class="go ghost up-x" hidden>${icon('i-x')}<span>${T.cancel}</span></button></div>
+    <div class="prog" hidden><i class="det" style="width:0;animation:none"></i></div><div class="up-out"></div>`;
+  const go = o.querySelector('.up-go'), x = o.querySelector('.up-x'), bar = o.querySelector('.prog'), fill = bar.firstElementChild, out = o.querySelector('.up-out');
+  go.onclick = async () => {
+    const ac = new AbortController(), t0 = performance.now();
+    go.disabled = true; x.hidden = false; bar.hidden = false; out.innerHTML = '';
+    x.onclick = () => ac.abort();
+    const h = +o.querySelector('.uph').value, f2 = o.querySelector('.upf').checked;
+    try {
+      const r = await SafiRecode.recode(file, { height: h || sh, fps2: f2, signal: ac.signal, onProgress: p => { fill.style.width = (p * 100).toFixed(1) + '%'; go.querySelector('span').textContent = T.working(n2(p * 100)); } });
+      const name = outName(file, `_${Math.min(r.width, r.height)}p${f2 ? '_' + Math.round(r.fps) + 'fps' : ''}`);
+      out.innerHTML = `<div class="result">${T.done(r.width, r.height, n2(Math.round(r.fps)), n2((performance.now() - t0) / 1000, 1))}</div>`;
+      out.appendChild(resultActions(r.blob, name));
+      const pb = document.createElement('button'); pb.className = 'go ghost'; pb.innerHTML = icon('i-up') + `<span>${T.toPrep}</span>`;
+      pb.onclick = () => { go('prep'); handlers.prep([new File([r.blob], name, { type: 'video/mp4' })]); };
+      out.appendChild(pb);
+    } catch (e) { out.innerHTML = `<div class="result err">${T.E[e.code] || errText(e)}</div>`; }
+    go.disabled = false; x.hidden = true; bar.hidden = true; go.querySelector('span').textContent = T.start;
+  };
 }
 
 /* ================= ٥. هل نجحت؟ (زر المفضلة) ================= */
