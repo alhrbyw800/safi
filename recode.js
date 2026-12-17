@@ -84,9 +84,20 @@
     const st = await HD.load(file), info = st.info, parts = trackParts(st), V = parts.v;
     const rot = info.rotation || 0, srcW = info.dispW, srcH = info.dispH, portrait = srcH >= srcW;
     const short = opts.height || Math.min(srcW, srcH), scale = short / Math.min(srcW, srcH);
-    const even = x => Math.max(2, Math.round(x / 2) * 2), outW = even(srcW * scale), outH = even(srcH * scale);
+    const even = x => Math.max(2, Math.round(x / 2) * 2);
+    const vert = !!opts.portrait && srcW > srcH;   // عرضي ← طولي بخلفية مضبّبة
+    const outW = vert ? even(short) : even(srcW * scale), outH = vert ? even(short * 16 / 9) : even(srcH * scale);
+    // القص: من ثانية إلى ثانية (بالميكروثانية)
+    const t0us = Math.max(0, Math.round((opts.start || 0) * 1e6)), t1us = opts.end ? Math.round(opts.end * 1e6) : Infinity;
+    const A = parts.a && parts.a.asc ? parts.a : null;
+    if (info.audio && !A) throw new RecodeError('audio');   // ما نطلّع ملف ساكت والمقطع الأصلي فيه صوت
+    const durOut = Math.max(0.1, (Math.min(t1us, info.realDur * 1e6) - t0us) / 1e6);
+    let audioMbps = 0;
+    if (A) { let bytes = 0; for (const x of A.samples) if (x.us >= t0us && x.us <= t1us) bytes += x.size; audioMbps = bytes * 8 / durOut / 1e6; }
     const fps = info.fps, outFps = opts.fps2 ? fps * 2 : fps;
-    const mbps = opts.mbps || Math.min(60, Math.max(12, outW * outH * outFps / 1e6 * 0.11));
+    // ضغط لحجم معيّن: نقسم الحجم المطلوب على المدة، ونترك ٦٪ هامش للغلاف وتذبذب الترميز
+    if (opts.targetMB && (opts.targetMB * 8 * 0.94 / durOut - audioMbps) < 0.25) throw new RecodeError('toosmall');
+    const mbps = opts.targetMB ? Math.max(0.25, opts.targetMB * 8 * 0.94 / durOut - audioMbps) : (opts.mbps || Math.min(60, Math.max(12, outW * outH * outFps / 1e6 * 0.11)));
     let enc = null;
     for (const c of ['avc1.640034', 'avc1.640033', 'avc1.64002A']) {
       const cfg = { codec: c, width: outW, height: outH, bitrate: Math.round(mbps * 1e6), framerate: outFps, avc: { format: 'avc' }, latencyMode: 'quality' };
@@ -97,8 +108,6 @@
     if (!enc) throw new RecodeError('encsize');
     const dcfg = { codec: V.codec, description: V.desc, hardwareAcceleration: 'no-preference' };
     if (!(await VideoDecoder.isConfigSupported(dcfg).catch(() => ({}))).supported) throw new RecodeError('decoder');
-    const A = parts.a && parts.a.asc ? parts.a : null;
-    if (info.audio && !A) throw new RecodeError('audio');   // ما نطلّع ملف ساكت والمقطع الأصلي فيه صوت
     const target = new MX.ArrayBufferTarget();
     const muxer = new MX.Muxer({ target, fastStart: 'in-memory', firstTimestampBehavior: 'offset',
       video: { codec: 'avc', width: outW, height: outH, frameRate: outFps },
@@ -111,11 +120,17 @@
     const prev = opts.fps2 ? new OffscreenCanvas(outW, outH) : null, pg = prev && prev.getContext('2d', { alpha: false });
     const frameDur = Math.round(1e6 / outFps);
     let outIdx = 0, gotPrev = false, lastTs = 0;
-    const draw = vf => {   // نرسم الإطار بحجمه الجديد مع تطبيق الدوران
+    const put = (vf, dw, dh) => {   // نرسم الإطار بالوسط بحجم معروض dw×dh مع تطبيق الدوران
       g.save(); g.translate(outW / 2, outH / 2); g.rotate(rot * Math.PI / 180);
-      const w = rot % 180 ? outH : outW, h = rot % 180 ? outW : outH; g.drawImage(vf, -w / 2, -h / 2, w, h); g.restore();
+      const w = rot % 180 ? dh : dw, h = rot % 180 ? dw : dh; g.drawImage(vf, -w / 2, -h / 2, w, h); g.restore();
     };
-    const emit = (ts) => { const f = new VideoFrame(cv, { timestamp: ts, duration: frameDur }); encoder.encode(f, { keyFrame: outIdx % Math.round(outFps * 2) === 0 }); f.close(); outIdx++; };
+    const draw = vf => {
+      if (!vert) return put(vf, outW, outH);
+      const cover = Math.max(outW / srcW, outH / srcH), fit = Math.min(outW / srcW, outH / srcH);
+      g.filter = 'blur(' + Math.round(outW / 40) + 'px) brightness(0.65)'; put(vf, srcW * cover * 1.08, srcH * cover * 1.08); g.filter = 'none';
+      put(vf, srcW * fit, srcH * fit);
+    };
+    const emit = (ts) => { const f = new VideoFrame(cv, { timestamp: ts - t0us, duration: frameDur }); encoder.encode(f, { keyFrame: outIdx % Math.round(outFps * 2) === 0 }); f.close(); outIdx++; };
     const pending = [];
     const decoder = new VideoDecoder({ output: vf => pending.push(vf), error: e => { decErr = e; } });
     decoder.configure(dcfg);
@@ -123,12 +138,12 @@
     const flushFrames = async () => {
       while (pending.length) {
         const vf = pending.shift(), ts = vf.timestamp;
-        if (ts <= lastTs && outIdx) { vf.close(); continue; }   // حارس: أي إطار متأخر زمنياً نتجاهله بدل ما نخرّب الملف
+        if ((ts <= lastTs && outIdx) || ts < t0us || ts > t1us) { vf.close(); continue; }   // متأخر زمنياً أو برّا القص   // حارس: أي إطار متأخر زمنياً نتجاهله بدل ما نخرّب الملف
         draw(vf); vf.close();
         if (prev) {
           if (gotPrev) {   // إطار وسطي: نصف السابق ونصف الحالي
             pg.globalAlpha = 0.5; pg.drawImage(cv, 0, 0); pg.globalAlpha = 1;
-            const tmp = new VideoFrame(prev, { timestamp: Math.round((lastTs + ts) / 2), duration: frameDur }); encoder.encode(tmp, { keyFrame: outIdx % Math.round(outFps * 2) === 0 }); tmp.close(); outIdx++;
+            const tmp = new VideoFrame(prev, { timestamp: Math.round((lastTs + ts) / 2) - t0us, duration: frameDur }); encoder.encode(tmp, { keyFrame: outIdx % Math.round(outFps * 2) === 0 }); tmp.close(); outIdx++;
           }
           emit(ts); pg.globalAlpha = 1; pg.drawImage(cv, 0, 0); gotPrev = true;
         } else emit(ts);
@@ -137,28 +152,43 @@
       }
     };
     const BATCH = 30;
-    for (let i = 0; i < total; i += BATCH) {
+    let i0 = 0; for (let k = 0; k < total; k++) { if (S[k].us > t0us) break; if (S[k].key) i0 = k; }
+    let i1 = total; if (isFinite(t1us)) { i1 = S.findIndex(x => x.dts * 1e6 / V.ts > t1us + 2e6); if (i1 < 0) i1 = total; }
+    for (let i = i0; i < i1; i += BATCH) {
       if (opts.signal && opts.signal.aborted) throw new RecodeError('aborted');
       if (encErr || decErr) break;
-      const bufs = await readSamples(file, S, i, Math.min(total, i + BATCH));
+      const bufs = await readSamples(file, S, i, Math.min(i1, i + BATCH));
       bufs.forEach((data, k) => { const s = S[i + k]; decoder.decode(new EncodedVideoChunk({ type: s.key ? 'key' : 'delta', timestamp: s.us, duration: s.durUs, data })); });
-      while (decoder.decodeQueueSize > 12) await new Promise(r => setTimeout(r, 4));
+      // نستلم الإطارات أثناء الانتظار: الفاك عنده عدد محدود منها، ولو ما استلمناها يوقف للأبد
+      while (decoder.decodeQueueSize > 12) { await flushFrames(); await new Promise(r => setTimeout(r, 4)); }
       await flushFrames();   // الفاك يطلع الإطارات بترتيب العرض أصلاً، فنعالجها بنفس ترتيب وصولها
-      opts.onProgress && opts.onProgress(Math.min(0.97, (i + BATCH) / total));
+      opts.onProgress && opts.onProgress(Math.min(0.97, (i + BATCH - i0) / Math.max(1, i1 - i0)));
     }
     await decoder.flush(); await flushFrames(); await encoder.flush();
     if (encErr || decErr) throw new RecodeError('codecfail', String(encErr || decErr));
     if (A) {   // الصوت الأصلي كما هو
       const meta = { decoderConfig: { codec: 'mp4a.40.2', numberOfChannels: A.ch, sampleRate: A.rate, description: A.asc } };
-      for (let i = 0; i < A.samples.length; i += 200) {
-        const to = Math.min(A.samples.length, i + 200), bufs = await readSamples(file, A.samples, i, to);
-        bufs.forEach((d, k) => { const s = A.samples[i + k]; muxer.addAudioChunkRaw(d, 'key', s.us, s.durUs, i + k === 0 ? meta : undefined); });
+      const AS = A.samples.filter(x => x.us >= t0us && x.us <= t1us);
+      for (let i = 0; i < AS.length; i += 200) {
+        const to = Math.min(AS.length, i + 200), bufs = await readSamples(file, AS, i, to);
+        bufs.forEach((d, k) => { const s = AS[i + k]; muxer.addAudioChunkRaw(d, 'key', s.us - t0us, s.durUs, i + k === 0 ? meta : undefined); });
       }
     }
     muxer.finalize(); decoder.close(); encoder.close();
     opts.onProgress && opts.onProgress(1);
-    return { blob: new Blob([target.buffer], { type: 'video/mp4' }), width: outW, height: outH, fps: outFps, mbps, frames: outIdx, hdrLost: !!info.hdr, audio: !!A };
+    return { blob: new Blob([target.buffer], { type: 'video/mp4' }), width: outW, height: outH, fps: outFps, mbps, frames: outIdx, duration: durOut, hdrLost: !!info.hdr, audio: !!A };
   }
-  const api = { recode, RecodeError, _trackParts: trackParts };
+  // ضغط لحجم معيّن: المرمّز ما يلتزم بالمعدّل دايماً، فنقيس الناتج ونعيد بمعدّل مصحّح (٣ محاولات بالأكثر)
+  async function recodeToSize(file, opts) {
+    const want = opts.targetMB * 1048576; let mbps = null, r = null;
+    for (let k = 0; k < 3; k++) {
+      r = await recode(file, { ...opts, targetMB: mbps ? undefined : opts.targetMB, mbps: mbps || undefined, onProgress: p => opts.onProgress && opts.onProgress((k + p) / 3) });
+      if (r.blob.size <= want) break;
+      mbps = Math.max(0.15, r.mbps * (want / r.blob.size) * 0.92);
+    }
+    opts.onProgress && opts.onProgress(1);
+    return { ...r, reached: r.blob.size <= want };
+  }
+  const api = { recode, recodeToSize, RecodeError, _trackParts: trackParts };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SafiRecode = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 /* صافي — الشكل: بحر عميق وبريق الصدف. الرموز (المتغيرات) هنا بس، ولا لون حرفي بالمكونات. */
 :root{
   --bg:#EAF2F1;--sur:#FFFFFF;--sur2:#F3F8F7;--ink:#0B2230;--mut:#46616B;--line:#CFDEDD;

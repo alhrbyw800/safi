@@ -1,5 +1,5 @@
 /* صافي — العمل بدون نت + استقبال المقاطع من زر المشاركة بأندرويد */
-const V = 'safi-v3';
+const V = 'safi-v4';
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'hdcore.js', 'tools.js', 'recode.js', 'lib/mp4-muxer.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V && x !== 'safi-share' && x !== 'safi-fonts').map(x => caches.delete(x)))).then(() => self.clients.claim())));

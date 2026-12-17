@@ -37,6 +37,10 @@ const AR = {
   locHint: 'دقته تكفي يوصل لبيتك', thumbHint: 'لقطة من المقطع محفوظة داخل الملف', hiddenHint: 'محفوظة بمكان «فاضي» ما تشوفه أغلب الأدوات',
   T: {
     up: ['ارفع الدقة والفريمات', 'حوّل مقطعك لـ4K أو ضاعف فريماته، عشان تيك توك يعطيه جودة أعلى.'],
+    vert: ['عرضي يصير طولي', 'مقطعك العرضي يصير ٩:١٦ بخلفية مضبّبة منه، بدل الحواف السودا.'],
+    size: ['صغّر الحجم', 'اضغط مقطعك لحجم تختاره، مثل حد واتساب.'],
+    trim: ['قص البداية والنهاية', 'اختر من وين لوين، والصوت ينقص معه.'],
+    cover: ['صانع الغلاف', 'لقطة من مقطعك بحجم تيك توك، مع عنوان فوقها.'],
     mute: ['شيل الصوت', 'نسخة صامتة من مقطعك، بنفس الجودة.'],
     mov: ['حوّل MOV إلى MP4', 'تغيير نوع الملف بس، بدون ضغط ولا انتظار.'],
     frame: ['صورة من المقطع', 'اختر أي لحظة واحفظها صورة بدقتها الكاملة. تنفع غلاف.'],
@@ -110,6 +114,10 @@ const EN = {
   locHint: 'Precise enough to find your home', thumbHint: 'A still from the clip stored inside the file', hiddenHint: 'Stored in an “empty” area most tools never read',
   T: {
     up: ['Upscale & boost fps', 'Turn your clip into 4K or double its frame rate, so TikTok gives it higher quality.'],
+    vert: ['Landscape to portrait', 'Turns your landscape clip into 9:16 over a blurred copy, instead of black bars.'],
+    size: ['Shrink file size', 'Compress your clip to a size you choose, like WhatsApp’s limit.'],
+    trim: ['Trim start & end', 'Pick from where to where; the audio follows.'],
+    cover: ['Cover maker', 'A still from your clip at TikTok size, with a title on it.'],
     mute: ['Remove audio', 'A silent copy at the same quality.'],
     mov: ['MOV to MP4', 'Changes the file type only. No compression, no wait.'],
     frame: ['Frame to image', 'Pick any moment and save it at full resolution. Great for covers.'],
@@ -399,7 +407,7 @@ handlers.clean = async files => {
 };
 
 /* ================= ٤. أدوات ================= */
-const TOOLS = { up: 'i-hd', mute: 'i-mute', mov: 'i-swap', frame: 'i-image', safe: 'i-safe' };
+const TOOLS = { up: 'i-hd', vert: 'i-safe', size: 'i-dl', trim: 'i-cut', cover: 'i-image', safe: 'i-safe', mute: 'i-mute', mov: 'i-swap', frame: 'i-image' };
 let activeTool = null;
 function renderTools() {
   $('#toolGrid').innerHTML = Object.keys(TOOLS).map(k => `<button class="tool" data-t="${k}" aria-pressed="${activeTool === k}"><span class="ic">${icon(TOOLS[k])}</span><span><b>${L.T[k][0]}</b><small>${L.T[k][1]}</small></span></button>`).join('');
@@ -417,6 +425,10 @@ handlers.tools = async files => {
   o.innerHTML = busyBar();
   try {
     if (activeTool === 'up') await upTool(file, o);
+    else if (activeTool === 'vert') await vertTool(file, o);
+    else if (activeTool === 'size') await sizeTool(file, o);
+    else if (activeTool === 'trim') await trimTool(file, o);
+    else if (activeTool === 'cover') coverTool(file, o);
     else if (activeTool === 'mute') { const r = await SafiTools.removeAudio(file); o.innerHTML = `<div class="result">${L.muteDone}</div>`; o.appendChild(resultActions(r.blob, outName(file, '_silent'))); }
     else if (activeTool === 'mov') { const r = await SafiTools.movToMp4(file); if (r.already) o.innerHTML = `<div class="result info">${L.movAlready}</div>`; else { o.innerHTML = `<div class="result">${L.movDone}</div>`; o.appendChild(resultActions(r.blob, outName(file, ''))); } }
     else if (activeTool === 'frame') frameTool(file, o);
@@ -464,7 +476,7 @@ function safeZones(ph, vw, vh, opt) {
     return { crop: [], cropPct: 0, z: [
       { k: 'top', r: { l: 0, t: 0, w: 100, h: ph.top } },
       { k: 'side', r: { l: left ? 0 : 100 - ph.railW, t: ph.railTop, w: ph.railW, h: 100 - ph.railTop } },
-      { k: 'bottom', r: { l: 0, t: 100 - (opt.longCap ? ph.cap + 4 : ph.cap), w: 100, h: opt.longCap ? ph.cap + 4 : ph.cap } } ] };
+      { k: 'bottom', r: { l: 0, t: 100 - ph.cap, w: 100, h: ph.cap } } ] };
   }
   const aw = ph.w, ah = ph.h - ph.top - ph.bar;            // مساحة عرض الفيديو بالنقاط
   const s = Math.max(aw / vw, ah / vh);                     // تكبير «يملأ ويقص»
@@ -499,7 +511,9 @@ function safeTool(file, o) {
       layer.innerHTML = r.crop.map(c => box(c, 'z crop')).join('') + r.z.map(x => box(x.r, 'z', x.r.h < 3 ? '' : L['z' + x.k[0].toUpperCase() + x.k.slice(1)])).join('');
       note.innerHTML = (r.cropPct > 0.5 ? L.cropped(n2(r.cropPct, 1)) + ' ' : '') + (PHONES[opt.ph].exact ? L.safeExact : L.safeNote);
     };
-    ctl.querySelector('.ph').onchange = e => { opt.ph = e.target.value; store.set('phone', opt.ph); draw(); };
+    const lcBox = () => { ctl.querySelector('.lc').closest('label').hidden = !!PHONES[opt.ph].exact; };
+    ctl.querySelector('.ph').onchange = e => { opt.ph = e.target.value; store.set('phone', opt.ph); lcBox(); draw(); };
+    lcBox();
     ctl.querySelector('.lc').onchange = e => { opt.longCap = e.target.checked; draw(); };
     ctl.querySelector('.fl').onchange = e => { opt.en = e.target.checked; draw(); };
     draw(); wrap.append(s); o.append(ctl, wrap, note);
@@ -547,6 +561,108 @@ async function upTool(file, o) {
     } catch (e) { out.innerHTML = `<div class="result err">${T.E[e.code] || errText(e)}</div>`; }
     go.disabled = false; x.hidden = true; bar.hidden = true; go.querySelector('span').textContent = T.start;
   };
+}
+
+const MT = {
+  ar: { start: 'ابدأ', cancel: 'إلغاء', working: p => `أعيد الترميز… ${p}٪`, saved: 'الصوت الأصلي منقول كما هو.',
+    vertDone: '<b>جاهز.</b> صار طولي ٩:١٦، والمقطع كامل بالوسط فوق خلفية مضبّبة منه.', vertAlready: 'مقطعك طولي أصلاً، ما يحتاج تحويل.', vertRes: 'الدقة',
+    from: 'من', to: 'إلى', trimLen: s => `المدة بعد القص: ${s} ثانية`, trimDone: s => `<b>جاهز.</b> قصّيته، ومدته الحين ${s} ثانية.`, trimBad: 'النهاية لازم تكون بعد البداية.',
+    sizeQ: 'الحجم اللي تبيه', sizeHint: 'واتساب يرسل المقطع كفيديو لين ١٦ م.ب بجودة مقبولة', custom: 'رقم ثاني (م.ب)', sizeDone: (mb, n) => `<b>جاهز.</b> حجمه ${mb} م.ب${n ? '' : ''}.`, sizeMiss: (mb, want) => `وصلت لـ${mb} م.ب، أكبر من ${want} اللي طلبتها. المقطع طويل على هالحجم، جرّب رقم أكبر أو قصّه.`, toosmall: 'الحجم صغير مرة على طول المقطع. اختر رقم أكبر أو قصّه.', sizeLowRes: 'نزّل الدقة لـ٧٢٠p (أنظف بالأحجام الصغيرة)',
+    coverText: 'النص على الغلاف', coverPh: 'اكتب عنوان مقطعك', coverSave: 'احفظ الغلاف', coverPos: 'مكان النص', top: 'فوق', mid: 'الوسط', bottom: 'تحت', coverHint: 'الغلاف ١٠٨٠×١٩٢٠. النص يتجنب أماكن أزرار تيك توك.' },
+  en: { start: 'Start', cancel: 'Cancel', working: p => `Re-encoding… ${p}%`, saved: 'Original audio copied unchanged.',
+    vertDone: '<b>Done.</b> Now 9:16 portrait, the full clip centred over a blurred copy of itself.', vertAlready: 'Your clip is already portrait.', vertRes: 'Resolution',
+    from: 'From', to: 'To', trimLen: s => `Length after trimming: ${s} s`, trimDone: s => `<b>Done.</b> Trimmed to ${s} s.`, trimBad: 'The end must be after the start.',
+    sizeQ: 'Target size', sizeHint: 'WhatsApp sends clips up to 16 MB as video at decent quality', custom: 'Other (MB)', sizeDone: mb => `<b>Done.</b> ${mb} MB.`, sizeMiss: (mb, want) => `Reached ${mb} MB, above your ${want}. The clip is too long for that size; pick a bigger number or trim it.`, toosmall: 'That size is too small for this clip’s length. Pick a bigger number or trim it.', sizeLowRes: 'Lower to 720p (cleaner at small sizes)',
+    coverText: 'Cover text', coverPh: 'Type your video title', coverSave: 'Save cover', coverPos: 'Text position', top: 'Top', mid: 'Middle', bottom: 'Bottom', coverHint: 'Cover is 1080×1920. Text avoids TikTok’s buttons.' },
+};
+// تشغيل عملية ترميز بزر وشريط تقدم وإلغاء، وعرض النتيجة
+function runRecode(o, file, makeOpts, onDone, useSize) {
+  const T = MT[lang], E = UPT[lang].E;
+  const row = document.createElement('div'); row.innerHTML = `<div class="row"><button class="go rgo">${icon('i-up')}<span>${T.start}</span></button><button class="go ghost rx" hidden>${icon('i-x')}<span>${T.cancel}</span></button></div><div class="prog" hidden><i style="width:0;animation:none"></i></div><div class="rout"></div>`;
+  o.appendChild(row);
+  const go = row.querySelector('.rgo'), x = row.querySelector('.rx'), bar = row.querySelector('.prog'), out = row.querySelector('.rout');
+  go.onclick = async () => {
+    const opts = makeOpts(); if (!opts) return;
+    const ac = new AbortController(); x.onclick = () => ac.abort();
+    go.disabled = true; x.hidden = false; bar.hidden = false; out.innerHTML = '';
+    try {
+      const fn = useSize ? SafiRecode.recodeToSize : SafiRecode.recode;
+      const r = await fn(file, { ...opts, signal: ac.signal, onProgress: p => { bar.firstElementChild.style.width = (p * 100).toFixed(1) + '%'; go.querySelector('span').textContent = T.working(n2(p * 100)); } });
+      const res = onDone(r); out.innerHTML = `<div class="result ${res.warn ? 'info' : ''}">${res.html} ${r.audio ? T.saved : ''}</div>`;
+      out.appendChild(resultActions(r.blob, res.name));
+    } catch (e) { out.innerHTML = `<div class="result err">${e.code === 'toosmall' ? T.toosmall : (E[e.code] || errText(e))}</div>`; }
+    go.disabled = false; x.hidden = true; bar.hidden = true; go.querySelector('span').textContent = T.start;
+  };
+}
+async function vertTool(file, o) {
+  const T = MT[lang]; if (!('VideoEncoder' in window)) { o.innerHTML = `<div class="result err">${UPT[lang].nowc}</div>`; return; }
+  const i = (await HDCore.load(file)).info;
+  if (i.dispH >= i.dispW) { o.innerHTML = `<div class="result info">${T.vertAlready}</div>`; return; }
+  o.innerHTML = `${chipsHTML(i)}<div class="sel"><span>${T.vertRes}:</span><select class="vr"><option value="1080">1080×1920</option><option value="2160">4K · 2160×3840</option></select></div>`;
+  runRecode(o, file, () => ({ portrait: true, height: +o.querySelector('.vr').value }), r => ({ html: T.vertDone, name: outName(file, '_9x16') }));
+}
+async function trimTool(file, o) {
+  const T = MT[lang]; if (!('VideoEncoder' in window)) { o.innerHTML = `<div class="result err">${UPT[lang].nowc}</div>`; return; }
+  const i = (await HDCore.load(file)).info, D = i.realDur;
+  o.innerHTML = `<div class="vbox"></div>
+    <label class="fmeta" style="display:block;margin-top:8px">${T.from}: <bdi class="num a">0</bdi><input type="range" class="ra" min="0" max="${D}" step="0.05" value="0"></label>
+    <label class="fmeta" style="display:block">${T.to}: <bdi class="num b"></bdi><input type="range" class="rb" min="0" max="${D}" step="0.05" value="${D}"></label>
+    <p class="fmeta len"></p>`;
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.src = URL.createObjectURL(file); v.style.maxHeight = '46vh';
+  o.querySelector('.vbox').appendChild(v);
+  const ra = o.querySelector('.ra'), rb = o.querySelector('.rb'), fmt = t => lang === 'ar' ? n2(t, 2) : t.toFixed(2);
+  const upd = src => { const a = +ra.value, b = +rb.value; o.querySelector('.a').textContent = fmt(a); o.querySelector('.b').textContent = fmt(b); o.querySelector('.len').textContent = b > a ? T.trimLen(fmt(b - a)) : T.trimBad; if (src) v.currentTime = +src.value; };
+  ra.oninput = () => upd(ra); rb.oninput = () => upd(rb); upd();
+  runRecode(o, file, () => { const a = +ra.value, b = +rb.value; if (b - a < 0.1) { toast(T.trimBad); return null; } return { start: a, end: b, height: Math.min(i.dispW, i.dispH) }; },
+    r => ({ html: T.trimDone(fmt(r.duration)), name: outName(file, '_cut') }));
+}
+async function sizeTool(file, o) {
+  const T = MT[lang]; if (!('VideoEncoder' in window)) { o.innerHTML = `<div class="result err">${UPT[lang].nowc}</div>`; return; }
+  const i = (await HDCore.load(file)).info;
+  o.innerHTML = `${chipsHTML(i)}<div class="sel"><span>${T.sizeQ}:</span><select class="sz"><option value="16">16 ${L.mb}</option><option value="25">25 ${L.mb}</option><option value="50">50 ${L.mb}</option><option value="100">100 ${L.mb}</option><option value="c">${T.custom}</option></select>
+    <input class="szc" type="number" min="1" max="4000" step="1" inputmode="numeric" hidden style="width:110px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--sur);color:var(--ink);font-size:16px"></div>
+    <p class="fmeta" style="margin-top:6px">${T.sizeHint} · ${L.size}: <bdi>${fmtSize(file.size)}</bdi></p>
+    <label class="sel"><input type="checkbox" class="lr" checked> ${T.sizeLowRes}</label>`;
+  const sz = o.querySelector('.sz'), szc = o.querySelector('.szc'); sz.onchange = () => { szc.hidden = sz.value !== 'c'; if (!szc.hidden) szc.focus(); };
+  const want = () => sz.value === 'c' ? +szc.value : +sz.value;
+  runRecode(o, file, () => { const w = want(); if (!(w >= 1 && w <= 4000)) { szc.focus(); return null; } return { targetMB: w, height: o.querySelector('.lr').checked ? Math.min(720, Math.min(i.dispW, i.dispH)) : Math.min(i.dispW, i.dispH) }; },
+    r => { const mb = n2(r.blob.size / 1048576, 1); return r.reached ? { html: T.sizeDone(mb), name: outName(file, '_' + want() + 'MB') } : { warn: true, html: T.sizeMiss(mb, n2(want())), name: outName(file, '_small') }; }, true);
+}
+function coverTool(file, o) {
+  const T = MT[lang];
+  const v = videoFor(file, o, () => {
+    o.innerHTML = '';
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; cv.style.cssText = 'width:min(100%,300px);border-radius:16px;display:block;margin:auto;box-shadow:var(--shadow)';
+    const ctl = document.createElement('div');
+    ctl.innerHTML = `<label class="fmeta" style="display:block">${L.frameAt}<input type="range" class="ct" min="0" max="${Math.max(0.01, v.duration || 0)}" step="any" value="0"></label>
+      <label class="fname" style="display:block;margin-top:8px">${T.coverText}</label>
+      <input class="cx" type="text" maxlength="60" placeholder="${T.coverPh}" style="width:100%;border:1.5px solid var(--line);background:var(--sur2);border-radius:14px;padding:12px 14px;font-size:16px;color:var(--ink);margin-top:6px">
+      <div class="sel"><span>${T.coverPos}:</span><select class="cp"><option value="0.22">${T.top}</option><option value="0.45" selected>${T.mid}</option><option value="0.68">${T.bottom}</option></select></div>
+      <p class="fmeta" style="margin-top:6px">${T.coverHint}</p>`;
+    const save = document.createElement('button'); save.className = 'go'; save.innerHTML = icon('i-image') + `<span>${T.coverSave}</span>`;
+    const g = cv.getContext('2d');
+    const render = () => {
+      const vw = v.videoWidth, vh = v.videoHeight, s = Math.max(1080 / vw, 1920 / vh);
+      g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920); g.drawImage(v, (1080 - vw * s) / 2, (1920 - vh * s) / 2, vw * s, vh * s);
+      const txt = ctl.querySelector('.cx').value.trim(); if (!txt) return;
+      // النص بعرض ٧٠٪ من اليمين لليسار عشان يبعد عن عمود الأزرار، ويلتف لأسطر
+      const y0 = 1920 * +ctl.querySelector('.cp').value, maxW = 1080 * 0.72, size = 92;
+      g.font = `700 ${size}px "El Messiri","Readex Pro",sans-serif`; g.textAlign = 'center'; g.direction = /[؀-ۿ]/.test(txt) ? 'rtl' : 'ltr';
+      const words = txt.split(/\s+/), lines = []; let cur = '';
+      for (const w of words) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur);
+      const lh = size * 1.25, cx = 1080 * 0.56;
+      lines.slice(0, 4).forEach((l, k) => {
+        const y = y0 + k * lh, w = g.measureText(l).width;
+        g.fillStyle = 'rgba(11,34,48,.78)'; g.beginPath(); g.roundRect(cx - w / 2 - 26, y - size * 0.95, w + 52, size * 1.3, 22); g.fill();
+        g.fillStyle = '#F4ECE2'; g.fillText(l, cx, y);
+      });
+    };
+    ctl.querySelector('.ct').oninput = e => { v.currentTime = +e.target.value; };
+    v.addEventListener('seeked', render); ctl.querySelector('.cx').oninput = render; ctl.querySelector('.cp').onchange = render;
+    save.onclick = () => cv.toBlob(b => b && download(b, outName(file, '_cover', 'png')), 'image/png');
+    o.append(cv, ctl, save); v.currentTime = Math.min(0.5, (v.duration || 1) / 2);
+    document.fonts && document.fonts.ready.then(render);
+  });
 }
 
 /* ================= ٥. هل نجحت؟ (زر المفضلة) ================= */
