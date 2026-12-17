@@ -10,13 +10,13 @@ const icon = (id, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use hre
 /* ================= النصوص باللغتين ================= */
 const AR = {
   name: 'صافي', sections: 'الأقسام', install: 'ثبّته', dev: 'المطوّر وليد الحربي', rights: 'جميع الحقوق محفوظة', localNote: 'ملفاتك ما تطلع من جهازك',
-  nav: { prep: 'جهّز', inspect: 'افحص', clean: 'نظّف', tools: 'أدوات', check: 'هل نجحت؟', help: 'مساعدة' },
-  navLong: { prep: 'جهّز لتيك توك', inspect: 'افحص الجودة', clean: 'نظّف الخصوصية', tools: 'أدوات', check: 'هل نجحت؟', help: 'مساعدة' },
+  nav: { prep: 'جهّز', inspect: 'افحص', clean: 'نظّف', tools: 'أدوات', check: 'الرابط', help: 'مساعدة' },
+  navLong: { prep: 'جهّز لتيك توك', inspect: 'افحص الجودة', clean: 'نظّف الخصوصية', tools: 'أدوات', check: 'الرابط', help: 'مساعدة' },
   prepH: 'ارفع مقطعك على تيك توك بجودته الأصلية', prepL: 'صافي يجهّز ملفك بحيث تيك توك يعرضه بدقته وفريماته وألوانه، بدون ما يلمس الصورة. وكل شي يصير داخل جهازك.',
   inspH: 'تقرير جودة لأي مقطع', inspL: 'ارمِ أي مقطع، ويقول لك صافي وش فيه بالضبط، ووش تصلّح قبل النشر.',
   cleanH: 'مقطعك يكشف مكانك؟ نظّفه', cleanL: 'جوالك يحفظ داخل المقطع موقع التصوير ونوع الجهاز والوقت، وأحياناً نسخة مخفية منها. صافي يلقاها كلها ويمسحها، بدون ما يلمس الصورة ولا الصوت.',
   toolsH: 'أدوات سريعة بدون ما تنزل الجودة', toolsL: 'اختر أداة، وارمِ مقطعك. ولا وحدة منها تعيد ترميز الفيديو.',
-  chkH: 'نشرت؟ تأكد إن الجودة وصلت', chkL: 'زر صغير تحطه بالمفضلة. تفتح مقطعك على موقع تيك توك وتضغطه، ويقرأ لك الملف اللي تيك توك يعرضه فعلاً.',
+  chkH: 'حمّل من تيك توك، وتأكد إن جودتك وصلت', chkL: 'الصق رابط أي مقطع عام: تحمّله بدون علامة مائية مع غلافه وصوته، أو تفحص الملف اللي تيك توك يعرضه فعلاً وتعرف هل وصلت جودتك.',
   helpH: 'كيف أستخدم صافي؟',
   dropMain: 'ارمِ مقطعك هنا، أو اضغط واختره', dropMulti: 'تقدر تختار أكثر من مقطع', dropOne: 'مقطع واحد', dropTypes: 'MP4 أو MOV',
   notVideo: 'هذا مو ملف فيديو MP4 أو MOV', reading: 'أقرأ المقطع…', remove: 'إزالة',
@@ -43,10 +43,10 @@ const AR = {
   },
   pickTool: 'اختر أداة من فوق.', muteDone: '<b>جاهز.</b> شلت الصوت، والفيديو نفسه بالبايت.', movDone: '<b>جاهز.</b> صار MP4، والفيديو والصوت نفسهم.', movAlready: 'هذا الملف MP4 أصلاً، ما يحتاج تحويل.',
   frameSave: 'احفظ هالصورة', frameAt: 'اللحظة', noPlay: 'متصفحك ما يقدر يعرض ترميز هالمقطع. جرّب كروم أو سفاري الحديث.',
-  safeNote: 'المناطق تقريبية. لو تطبيقك بالعربي، الأزرار تنعكس للجهة الثانية.', flip: 'اعكس الجهة', zTop: 'أعلى الشاشة', zSide: 'الأزرار', zBottom: 'الاسم والوصف',
+  safeNote: 'المقاسات تقديرية من شكل تطبيق تيك توك، لأن تيك توك ما ينشر مقاسات رسمية. خل الوجوه والنص بعيد عن المناطق الحمراء.', phone: 'جوالك:', longCap: 'وصف طويل', cropped: p => `جوالك يقص ${p}٪ من أطراف مقطعك (المظلل).`, zCrop: '', flip: 'اعكس الجهة', zTop: 'أعلى الشاشة', zSide: 'الأزرار', zBottom: 'الاسم والوصف',
   bmName: 'صافي · فحص', bmDesk: ['اسحب الزر هذا لشريط المفضلة فوق.', 'افتح مقطعك على tiktok.com (صفحة المقطع نفسه).', 'اضغط «صافي · فحص» من المفضلة.'],
   bmMob: ['انسخ الكود تحت.', 'أضف أي صفحة للمفضلة، وعدّلها: سمّها «صافي فحص» والصق الكود مكان الرابط.', 'افتح مقطعك على tiktok.com بالمتصفح (مو التطبيق)، واكتب «صافي فحص» بشريط العنوان واختره.'],
-  bmDeskH: 'على الكمبيوتر', bmMobH: 'على الجوال', copy: 'انسخ الكود', copied: 'انسخ ✓',
+  bmDeskH: 'على الكمبيوتر', bmMobH: 'على الجوال', copy: 'انسخ الكود', copied: 'تم النسخ',
   bmWhat: 'وش يقول لك؟', bmWhatL: 'الدقة والفريمات والترميز والألوان وكمية البيانات اللي تيك توك يعرضها فعلاً، وهل فيه بصمة التجهيز. لو البصمة موجودة، يعني تيك توك عرض ملفك بدون إعادة ضغط.',
   howH: 'بثلاث خطوات', how: ['صدّر مقطعك من برنامج المونتاج بأعلى جودة: 4K أو 1080p، ٦٠ فريم، وصوت AAC.', 'ارمِه بصافي، واقرأ التقرير، واضغط «جهّزه لتيك توك».', 'احفظ الملف، وارفعه من تيك توك ستوديو بالكمبيوتر، أو من التطبيق.'],
   faqH: 'أسئلة شائعة', installH: 'ثبّت صافي كتطبيق',
@@ -76,19 +76,19 @@ const AR = {
   },
   techK: { codec: 'الترميز', profile: 'العمق', colour: 'الألوان', frames: 'عدد الفريمات', audio: 'الصوت', faststart: 'الفهرس بالبداية', rotation: 'الدوران', brand: 'نوع الملف' }, yes: 'نعم', no: 'لا',
   bm: { open: 'افتح مقطع على <b>tiktok.com</b> واضغط الزر هناك.', reading: 'أقرأ المقطع…', noData: 'ما لقيت بيانات المقطع. افتح صفحة المقطع نفسه (الرابط فيه /video/) وحدّثها.', noIndex: 'ما قدرت أقرأ فهرس الملف.', yes: 'نعم', no: 'لا',
-    good: '🟢 <b>لقيت بصمة التجهيز</b>: تيك توك يعرض ملفك بدون إعادة ضغط', plain: '🔵 <b>ما لقيت بصمة تجهيز</b>. يعني تيك توك عرض نسخته المضغوطة. هذي أرقامها:',
+    good: '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6FD6BC;margin-inline-end:7px"></span><b>لقيت بصمة التجهيز</b>: تيك توك يعرض ملفك بدون إعادة ضغط', plain: '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#9BB5BD;margin-inline-end:7px"></span><b>ما لقيت بصمة تجهيز</b>. يعني تيك توك عرض نسخته المضغوطة. هذي أرقامها:',
     res: 'الدقة', fps: 'الفريمات', codec: 'الترميز', color: 'الألوان', br: 'البيانات', size: 'الحجم', tail: 'بصمة «نهاية الصوت»', nul: 'بصمة «القطع الفاضية»', mbps: 'ميقابت', mb: 'م.ب', sdr: 'عادي (SDR)', fail: 'ما قدرت أفحص: ', dir: 'rtl' },
   offline: 'صافي جاهز يشتغل بدون نت', updated: 'فيه نسخة جديدة من صافي. حدّث الصفحة.', shared: 'وصل المقطع من المشاركة',
 };
 const EN = {
   name: 'SAFI', sections: 'Sections', install: 'Install', dev: 'Developer: Waleed Alharbi', rights: 'All rights reserved', localNote: 'Your files never leave your device',
-  nav: { prep: 'Prepare', inspect: 'Inspect', clean: 'Clean', tools: 'Tools', check: 'Verify', help: 'Help' },
-  navLong: { prep: 'Prepare for TikTok', inspect: 'Quality report', clean: 'Privacy clean', tools: 'Tools', check: 'Did it work?', help: 'Help' },
+  nav: { prep: 'Prepare', inspect: 'Inspect', clean: 'Clean', tools: 'Tools', check: 'Link', help: 'Help' },
+  navLong: { prep: 'Prepare for TikTok', inspect: 'Quality report', clean: 'Privacy clean', tools: 'Tools', check: 'TikTok link', help: 'Help' },
   prepH: 'Upload to TikTok at your original quality', prepL: 'SAFI prepares your file so TikTok shows it at its resolution, frame rate and colour, without touching the picture. Everything happens on your device.',
   inspH: 'A quality report for any clip', inspL: 'Drop any clip and SAFI tells you exactly what is inside, and what to fix before posting.',
   cleanH: 'Does your clip reveal where you live? Clean it', cleanL: 'Your phone stores the shooting location, device model and time inside the clip, sometimes with a hidden copy. SAFI finds all of it and wipes it, without touching picture or sound.',
   toolsH: 'Quick tools that keep full quality', toolsL: 'Pick a tool and drop your clip. None of them re-encode the video.',
-  chkH: 'Posted? Check the quality arrived', chkL: 'A small bookmark button. Open your post on the TikTok website, tap it, and it reads the file TikTok actually serves.',
+  chkH: 'Download from TikTok, and check your quality arrived', chkL: 'Paste any public video link: download it without a watermark with its cover and audio, or inspect the file TikTok actually serves.',
   helpH: 'How to use SAFI',
   dropMain: 'Drop your clip here, or tap to choose', dropMulti: 'You can pick several clips', dropOne: 'One clip', dropTypes: 'MP4 or MOV',
   notVideo: 'This is not an MP4 or MOV video', reading: 'Reading the clip…', remove: 'Remove',
@@ -115,10 +115,10 @@ const EN = {
   },
   pickTool: 'Pick a tool above.', muteDone: '<b>Done.</b> Audio removed; the video is byte-identical.', movDone: '<b>Done.</b> It’s an MP4 now; video and audio unchanged.', movAlready: 'This file is already MP4.',
   frameSave: 'Save this frame', frameAt: 'Moment', noPlay: 'Your browser can’t play this codec. Try a recent Chrome or Safari.',
-  safeNote: 'Zones are approximate. With an Arabic app, buttons mirror to the other side.', flip: 'Flip side', zTop: 'Top bar', zSide: 'Buttons', zBottom: 'Name & caption',
+  safeNote: 'Sizes are estimated from the TikTok app layout; TikTok publishes no official numbers. Keep faces and text out of the red zones.', phone: 'Your phone:', longCap: 'Long caption', cropped: p => `Your phone crops ${p}% of your clip’s edges (shaded).`, zCrop: '', flip: 'Flip side', zTop: 'Top bar', zSide: 'Buttons', zBottom: 'Name & caption',
   bmName: 'SAFI · check', bmDesk: ['Drag this button to your bookmarks bar.', 'Open your post on tiktok.com (the video page itself).', 'Click “SAFI · check” in your bookmarks.'],
   bmMob: ['Copy the code below.', 'Bookmark any page, edit it: name it “safi check” and paste the code as its URL.', 'Open your post on tiktok.com in the browser (not the app), type “safi check” in the address bar and pick it.'],
-  bmDeskH: 'On a computer', bmMobH: 'On a phone', copy: 'Copy code', copied: 'Copied ✓',
+  bmDeskH: 'On a computer', bmMobH: 'On a phone', copy: 'Copy code', copied: 'Copied',
   bmWhat: 'What does it tell you?', bmWhatL: 'The resolution, frame rate, codec, colour and bitrate TikTok actually serves, and whether the preparation fingerprint is there. If it is, TikTok served your file without re-compressing it.',
   howH: 'In three steps', how: ['Export your clip at top quality: 4K or 1080p, 60 fps, AAC audio.', 'Drop it into SAFI, read the report, tap “Prepare for TikTok”.', 'Save the file and upload it from TikTok Studio on a computer, or from the app.'],
   faqH: 'FAQ', installH: 'Install SAFI as an app',
@@ -148,7 +148,7 @@ const EN = {
   },
   techK: { codec: 'Codec', profile: 'Bit depth', colour: 'Colour', frames: 'Frames', audio: 'Audio', faststart: 'Index at start', rotation: 'Rotation', brand: 'File type' }, yes: 'Yes', no: 'No',
   bm: { open: 'Open a post on <b>tiktok.com</b> and click the button there.', reading: 'Reading the post…', noData: 'Couldn’t find the post data. Open the video page itself (URL has /video/) and refresh.', noIndex: 'Couldn’t read the file index.', yes: 'Yes', no: 'No',
-    good: '🟢 <b>Preparation fingerprint found</b>: TikTok serves your file without re-compressing', plain: '🔵 <b>No preparation fingerprint</b>. TikTok served its compressed copy. Its numbers:',
+    good: '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6FD6BC;margin-inline-end:7px"></span><b>Preparation fingerprint found</b>: TikTok serves your file without re-compressing', plain: '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#9BB5BD;margin-inline-end:7px"></span><b>No preparation fingerprint</b>. TikTok served its compressed copy. Its numbers:',
     res: 'Resolution', fps: 'Frame rate', codec: 'Codec', color: 'Colour', br: 'Bitrate', size: 'Size', tail: '“Audio tail” fingerprint', nul: '“Empty samples” fingerprint', mbps: 'Mbps', mb: 'MB', sdr: 'Standard (SDR)', fail: 'Couldn’t check: ', dir: 'ltr' },
   offline: 'SAFI is ready to work offline', updated: 'A new version of SAFI is available. Refresh.', shared: 'Clip received from share',
 };
@@ -288,7 +288,7 @@ class PrepCard {
       this.chk = HDCore.check(st.info);
       try { this.priv = await SafiTools.inspectPrivacy(this.file); } catch (_) { this.priv = null; }
       this.render();
-    } catch (e) { this.el.classList.remove('busy'); this.body.innerHTML = `<div class="result err">🔴 ${errText(e)}</div>`; }
+    } catch (e) { this.el.classList.remove('busy'); this.body.innerHTML = `<div class="result err">${errText(e)}</div>`; }
   }
   render() {
     const i = this.info, c = this.chk, id = 'm' + Math.random().toString(36).slice(2, 8);
@@ -298,7 +298,7 @@ class PrepCard {
     const fast = i.fps >= 45, leak = this.priv && !this.priv.clean;
     this.body.innerHTML = chipsHTML(i) + checksHTML(c) +
       (leak ? `<div class="leak">${icon('i-pin')}<div><b>${L.leakT}</b><small>${esc(this.priv.summary.slice(0, 3).map(s => L.K[s.kind] || s.kind).join('، '))}</small></div><label><input type="checkbox" class="alsoClean" checked>${L.leakAlso}</label></div>` : '') +
-      (c.blocking ? `<div class="result err">🔴 ${L.blocked}${i.audio ? '' : ' ' + L.noAudioHint}</div>` : `
+      (c.blocking ? `<div class="result err">${L.blocked}${i.audio ? '' : ' ' + L.noAudioHint}</div>` : `
       <div class="seg" role="radiogroup">
         <label><input type="radio" name="${id}" value="tail" checked><b>${L.mTail}</b><small>${L.mTailS}</small></label>
         <label><input type="radio" name="${id}" value="timing" ${fast ? '' : 'disabled'}><b>${L.mTime}</b><small>${fast ? L.mTimeS : L.mTimeOff}</small></label>
@@ -323,12 +323,12 @@ class PrepCard {
       if (!r.verify.ok) throw Object.assign(new Error('verify'), { code: 'verify' });
       const secs = (performance.now() - t0) / 1000;
       const name = outName(this.file, method === 'tail' ? '_SAFI' : '_SAFI120');
-      out.innerHTML = `<div class="result">🟢 ${L.ready(secs < 1 ? L.fast : L.took(n2(secs, 1)))}${cleaned ? L.cleanedToo(n2(cleaned)) : ''}${r.report && r.report.colrAdded ? L.colrAdded(esc(r.report.colrAdded)) : ''}</div>`;
+      out.innerHTML = `<div class="result">${L.ready(secs < 1 ? L.fast : L.took(n2(secs, 1)))}${cleaned ? L.cleanedToo(n2(cleaned)) : ''}${r.report && r.report.colrAdded ? L.colrAdded(esc(r.report.colrAdded)) : ''}</div>`;
       out.appendChild(resultActions(r.blob, name, { studio: true }));
       go.remove(); this.el.classList.remove('busy'); this.el.classList.add('done');
     } catch (e) {
       this.el.classList.remove('busy');
-      out.innerHTML = `<div class="result err">🔴 ${errText(e)}</div>`;
+      out.innerHTML = `<div class="result err">${errText(e)}</div>`;
       go.disabled = false; go.querySelector('span').textContent = L.again;
       this.body.querySelectorAll('input,select').forEach(x => { if (!(x.value === 'timing' && this.info.fps < 45)) x.disabled = false; });
     }
@@ -355,7 +355,7 @@ handlers.inspect = async files => {
       `<h2>${L.tech}</h2><dl class="tech num">${tech.map(([k, v]) => `<dt>${k}</dt><dd><bdi>${v}</bdi></dd>`).join('')}</dl>
        <div class="row"><button class="go" data-a="prep">${icon('i-up')}<span>${L.toPrep}</span></button>${priv && !priv.clean ? `<button class="go ghost" data-a="clean">${icon('i-shield')}<span>${L.toClean}</span></button>` : ''}</div>`;
     body.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { go(b.dataset.a); handlers[b.dataset.a]([file]); });
-  } catch (e) { card.classList.remove('busy'); body.innerHTML = `<div class="result err">🔴 ${errText(e)}</div>`; }
+  } catch (e) { card.classList.remove('busy'); body.innerHTML = `<div class="result err">${errText(e)}</div>`; }
 };
 
 /* ================= ٣. نظّف ================= */
@@ -386,13 +386,13 @@ handlers.clean = async files => {
         g.disabled = true; g.querySelector('span').textContent = L.cleaning; card.classList.add('busy'); o.innerHTML = busyBar();
         try {
           const r = await SafiTools.cleanPrivacy(file);
-          o.innerHTML = `<div class="result">🟢 ${L.cleanedOk(n2(r.changed))}</div>`;
+          o.innerHTML = `<div class="result">${L.cleanedOk(n2(r.changed))}</div>`;
           o.appendChild(resultActions(r.blob, outName(file, '_clean', /\.mov$/i.test(file.name) ? 'mov' : 'mp4')));
           g.remove(); card.classList.remove('busy'); card.classList.add('done');
           body.querySelectorAll('.found li').forEach(li => { li.style.opacity = '.5'; li.style.textDecoration = 'line-through'; });
-        } catch (e) { card.classList.remove('busy'); o.innerHTML = `<div class="result err">🔴 ${errText(e)}</div>`; g.disabled = false; g.querySelector('span').textContent = L.again; }
+        } catch (e) { card.classList.remove('busy'); o.innerHTML = `<div class="result err">${errText(e)}</div>`; g.disabled = false; g.querySelector('span').textContent = L.again; }
       };
-    } catch (e) { card.classList.remove('busy'); body.innerHTML = `<div class="result err">🔴 ${errText(e)}</div>`; }
+    } catch (e) { card.classList.remove('busy'); body.innerHTML = `<div class="result err">${errText(e)}</div>`; }
   }
 };
 
@@ -414,17 +414,17 @@ handlers.tools = async files => {
   const file = files[0], o = $('#toolStage .tout');
   o.innerHTML = busyBar();
   try {
-    if (activeTool === 'mute') { const r = await SafiTools.removeAudio(file); o.innerHTML = `<div class="result">🟢 ${L.muteDone}</div>`; o.appendChild(resultActions(r.blob, outName(file, '_silent'))); }
-    else if (activeTool === 'mov') { const r = await SafiTools.movToMp4(file); if (r.already) o.innerHTML = `<div class="result">🔵 ${L.movAlready}</div>`; else { o.innerHTML = `<div class="result">🟢 ${L.movDone}</div>`; o.appendChild(resultActions(r.blob, outName(file, ''))); } }
+    if (activeTool === 'mute') { const r = await SafiTools.removeAudio(file); o.innerHTML = `<div class="result">${L.muteDone}</div>`; o.appendChild(resultActions(r.blob, outName(file, '_silent'))); }
+    else if (activeTool === 'mov') { const r = await SafiTools.movToMp4(file); if (r.already) o.innerHTML = `<div class="result info">${L.movAlready}</div>`; else { o.innerHTML = `<div class="result">${L.movDone}</div>`; o.appendChild(resultActions(r.blob, outName(file, ''))); } }
     else if (activeTool === 'frame') frameTool(file, o);
     else if (activeTool === 'safe') safeTool(file, o);
-  } catch (e) { o.innerHTML = `<div class="result err">🔴 ${errText(e)}</div>`; }
+  } catch (e) { o.innerHTML = `<div class="result err">${errText(e)}</div>`; }
 };
 function videoFor(file, o, onReady) {
   const v = document.createElement('video'); v.playsInline = true; v.muted = true; v.preload = 'auto';
   v.src = URL.createObjectURL(file);
   v.addEventListener('loadeddata', () => onReady(v), { once: true });
-  v.addEventListener('error', () => { o.innerHTML = `<div class="result err">🔴 ${L.noPlay}</div>`; }, { once: true });
+  v.addEventListener('error', () => { o.innerHTML = `<div class="result err">${L.noPlay}</div>`; }, { once: true });
   return v;
 }
 function frameTool(file, o) {
@@ -445,30 +445,61 @@ function frameTool(file, o) {
     box.append(v, lab, b); o.appendChild(box);
   });
 }
+/* المنطقة الآمنة: نموذج لشاشة الجوال بالنقاط (pt). الفيديو يملأ المساحة بين شريط الحالة وشريط التطبيق السفلي
+   ويُقص من الجوانب لو الشاشة أطول من ٩:١٦. الأزرار والوصف بمقاسات ثابتة بالنقاط، فنسبتها تختلف من جوال لجوال. */
+const PHONES = {
+  ip15: { n: 'iPhone 15 / 16', w: 393, h: 852, top: 59, bar: 49 + 34 },
+  ipmax: { n: 'iPhone Pro Max', w: 430, h: 932, top: 59, bar: 49 + 34 },
+  ipse: { n: 'iPhone SE', w: 375, h: 667, top: 20, bar: 49 },
+  and20: { n: 'Android 20:9', w: 412, h: 915, top: 28, bar: 56 + 16 },
+  and16: { n: 'Android 16:9', w: 360, h: 640, top: 24, bar: 52 },
+};
+function safeZones(ph, vw, vh, opt) {
+  const aw = ph.w, ah = ph.h - ph.top - ph.bar;            // مساحة عرض الفيديو بالنقاط
+  const s = Math.max(aw / vw, ah / vh);                     // تكبير «يملأ ويقص»
+  const cx = (vw - aw / s) / 2, cy = (vh - ah / s) / 2;     // المقصوص من كل جهة بالبكسل
+  const R = (x, y, w, h) => ({ l: (cx + x / s) / vw * 100, t: (cy + y / s) / vh * 100, w: w / s / vw * 100, h: h / s / vh * 100 });
+  const capH = opt.longCap ? 210 : 150, railW = 64, railTop = ah - 360;
+  const side = x => opt.flip ? x : aw - x;                  // الأزرار يمين، أو يسار لو اخترت العكس
+  const z = [
+    { k: 'top', r: R(0, 0, aw, 60) },
+    { k: 'side', r: R(opt.flip ? 4 : aw - railW - 4, railTop, railW, ah - railTop - 12) },
+    { k: 'bottom', r: R(opt.flip ? railW + 8 : 0, ah - capH, aw - railW - 8, capH) },
+  ];
+  const crop = [];
+  if (cx > 0.5) crop.push({ l: 0, t: 0, w: cx / vw * 100, h: 100 }, { l: 100 - cx / vw * 100, t: 0, w: cx / vw * 100, h: 100 });
+  if (cy > 0.5) crop.push({ l: 0, t: 0, w: 100, h: cy / vh * 100 }, { l: 0, t: 100 - cy / vh * 100, w: 100, h: cy / vh * 100 });
+  return { z, crop, cropPct: Math.max(cx / vw, cy / vh) * 200 };
+}
 function safeTool(file, o) {
-  let flip = false;
+  const opt = { ph: store.get('phone') || 'ip15', flip: false, longCap: false };
   const v = videoFor(file, o, () => {
-    o.innerHTML = `<p class="fmeta">${L.safeNote}</p>`;
+    o.innerHTML = '';
+    const ctl = document.createElement('div'); ctl.className = 'sel';
+    ctl.innerHTML = `<label>${L.phone} <select class="ph">${Object.entries(PHONES).map(([k, p]) => `<option value="${k}" ${k === opt.ph ? 'selected' : ''}>${p.n}</option>`).join('')}</select></label>
+      <label><input type="checkbox" class="lc"> ${L.longCap}</label><label><input type="checkbox" class="fl"> ${L.flip}</label>`;
     const wrap = document.createElement('div'); wrap.className = 'vbox';
-    const s = document.createElement('div'); s.className = 'safe'; v.controls = false; v.loop = true; v.play().catch(() => {});
-    s.appendChild(v);
-    const zones = document.createElement('div');
+    const s = document.createElement('div'); s.className = 'safe'; v.loop = true; v.play().catch(() => {});
+    const layer = document.createElement('div'); layer.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+    s.append(v, layer);
+    const note = document.createElement('p'); note.className = 'fmeta';
     const draw = () => {
-      zones.innerHTML = `<div class="z" style="top:0;left:0;right:0;height:9%">${L.zTop}</div>
-        <div class="z" style="top:38%;bottom:22%;width:15%;${flip ? 'left' : 'right'}:0">${L.zSide}</div>
-        <div class="z" style="bottom:0;left:0;right:0;height:21%">${L.zBottom}</div>`;
+      const r = safeZones(PHONES[opt.ph], v.videoWidth, v.videoHeight, opt), P = x => x.toFixed(2) + '%';
+      const box = (b, cls, txt) => `<div class="${cls}" style="left:${P(b.l)};top:${P(b.t)};width:${P(b.w)};height:${P(b.h)}">${txt || ''}</div>`;
+      layer.innerHTML = r.crop.map(c => box(c, 'z crop')).join('') + r.z.map(x => box(x.r, 'z', L['z' + x.k[0].toUpperCase() + x.k.slice(1)])).join('');
+      note.innerHTML = (r.cropPct > 0.5 ? L.cropped(n2(r.cropPct, 1)) + ' ' : '') + L.safeNote;
     };
-    draw(); s.appendChild(zones); zones.style.cssText = 'position:absolute;inset:0;pointer-events:none';
-    const fb = document.createElement('button'); fb.className = 'go ghost'; fb.style.maxWidth = '260px'; fb.innerHTML = icon('i-swap') + `<span>${L.flip}</span>`;
-    fb.onclick = () => { flip = !flip; draw(); };
-    wrap.append(s, fb); o.appendChild(wrap);
+    ctl.querySelector('.ph').onchange = e => { opt.ph = e.target.value; store.set('phone', opt.ph); draw(); };
+    ctl.querySelector('.lc').onchange = e => { opt.longCap = e.target.checked; draw(); };
+    ctl.querySelector('.fl').onchange = e => { opt.flip = e.target.checked; draw(); };
+    draw(); wrap.append(s); o.append(ctl, wrap, note);
   });
 }
 
 /* ================= ٥. هل نجحت؟ (زر المفضلة) ================= */
 function safiCheck(T) {
   (async () => {
-    const say = html => { let d = document.getElementById('safi-box'); if (!d) { d = document.createElement('div'); d.id = 'safi-box'; d.style.cssText = 'position:fixed;z-index:2147483647;top:16px;left:16px;right:16px;max-width:430px;margin:auto;background:#0F2633;color:#E9F1F1;border:1px solid #1E3B4A;border-radius:20px;padding:16px 18px;font:15px/1.8 system-ui,Tahoma,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.6)'; document.body.appendChild(d); } d.style.direction = T.dir; d.innerHTML = '<div style="float:' + (T.dir === 'rtl' ? 'left' : 'right') + ';cursor:pointer;opacity:.7;padding:0 4px" onclick="this.parentNode.remove()">✕</div><b style="color:#E7D3AE">SAFI · صافي</b><br>' + html; };
+    const say = html => { let d = document.getElementById('safi-box'); if (!d) { d = document.createElement('div'); d.id = 'safi-box'; d.style.cssText = 'position:fixed;z-index:2147483647;top:16px;left:16px;right:16px;max-width:430px;margin:auto;background:#0F2633;color:#E9F1F1;border:1px solid #1E3B4A;border-radius:20px;padding:16px 18px;font:15px/1.8 system-ui,Tahoma,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.6)'; document.body.appendChild(d); } d.style.direction = T.dir; d.innerHTML = '<div style="float:' + (T.dir === 'rtl' ? 'left' : 'right') + ';cursor:pointer;opacity:.7;padding:0 4px" onclick="this.parentNode.remove()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><b style="color:#E7D3AE">SAFI · صافي</b><br>' + html; };
     const E = s => String(s).replace(/[&<>"']/g, '');
     try {
       if (!/(^|\.)tiktok\.com$/.test(location.hostname)) return say(T.open);
@@ -508,15 +539,93 @@ function safiCheck(T) {
   })();
 }
 function bookmarklet() { return 'javascript:' + encodeURIComponent('(' + safiCheck.toString() + ')(' + JSON.stringify(L.bm) + ')'); }
+const PROXY = 'https://safi-proxy.alhrbyw8000.workers.dev';
+const LK = {
+  ar: { h: 'الصق رابط مقطع تيك توك', ph: 'https://www.tiktok.com/@…/video/…', go: 'اقرأ الرابط', dl: 'حمّل الفيديو بدون علامة', cover: 'حمّل الغلاف', audio: 'حمّل الصوت', check: 'افحص الجودة اللي وصلت', paste: 'لصق',
+    bad: 'هذا مو رابط مقطع تيك توك. انسخه من زر المشاركة ثم «نسخ الرابط».', fail: 'ما قدرت أقرأ المقطع. تأكد إنه عام ومو محذوف، وجرّب بعد شوي.', reading: 'أقرأ المقطع من تيك توك…', checking: 'أقرأ فهرس الملف اللي يعرضه تيك توك…',
+    good: 'لقيت بصمة التجهيز: تيك توك يعرض ملفك الأصلي بدون إعادة ضغط.', plain: 'ما فيه بصمة تجهيز: هذي نسخة تيك توك المضغوطة. أرقامها تحت.',
+    by: 'من', rights: 'حقوق المقطع لصاحبه. حمّل مقاطعك أو اللي عندك إذن باستخدامها.', how: 'كيف أجيب الرابط؟', howT: 'بتطبيق تيك توك: افتح المقطع ← زر المشاركة ← «نسخ الرابط». وبالكمبيوتر: انسخ الرابط من شريط العنوان.',
+    variants: 'النسخ اللي يخزنها تيك توك', tail: 'بصمة نهاية الصوت', nul: 'بصمة القطع الفاضية', adv: 'طريقة بدون وسيط (متقدمة)' },
+  en: { h: 'Paste a TikTok link', ph: 'https://www.tiktok.com/@…/video/…', go: 'Read link', dl: 'Download without watermark', cover: 'Download cover', audio: 'Download audio', check: 'Check delivered quality', paste: 'Paste',
+    bad: 'That is not a TikTok video link. Use Share → Copy link.', fail: 'Couldn’t read the post. Make sure it’s public and not deleted, then try again.', reading: 'Reading the post from TikTok…', checking: 'Reading the index of the file TikTok serves…',
+    good: 'Preparation fingerprint found: TikTok serves your original file without re-compressing.', plain: 'No preparation fingerprint: this is TikTok’s compressed copy. Its numbers are below.',
+    by: 'by', rights: 'Videos belong to their creators. Download your own, or ones you have permission to use.', how: 'How do I get the link?', howT: 'In the TikTok app: open the video → Share → Copy link. On a computer: copy it from the address bar.',
+    variants: 'Copies TikTok stores', tail: 'Audio-tail fingerprint', nul: 'Empty-samples fingerprint', adv: 'Method without the proxy (advanced)' },
+};
+const bestGear = j => { const v = (j.variants || []).filter(x => x.q && x.w).sort((a, b) => (b.w * b.h - a.w * a.h) || (b.br - a.br)); return v.length ? v[0].q : 'play'; };
+const vidURL = (link, g, dl) => PROXY + '/video?' + (dl ? 'dl=1&' : '') + 'g=' + encodeURIComponent(g) + '&url=' + encodeURIComponent(link);
+const TT_RE = /^https:\/\/(?:[a-z0-9-]+\.)*tiktok\.com\/\S+$/i;
+// ملف عن بُعد: المحرك يطلب قطعة، ونجيبها من الوسيط بطلب نطاق (Range) — ما ننزّل الفيديو كامل عشان نفحصه.
+class RemoteFile {
+  constructor(link, size, gear) { this.link = link; this.size = size; this.gear = gear; this.name = 'tiktok.mp4'; }
+  slice(a, b) {
+    const link = this.link, end = Math.min(b, this.size) - 1;
+    return { arrayBuffer: async () => {
+      if (end < a) return new ArrayBuffer(0);
+      for (let k = 0; k < 4; k++) {   // تيك توك أحياناً يرسل صفحة ناقصة: نعيد المحاولة بدل ما نخلط ملفين
+        const r = await fetch(vidURL(link, this.gear), { headers: { Range: `bytes=${a}-${end}` } });
+        const tot = +((r.headers.get('content-range') || '').split('/')[1]);
+        if (r.ok && tot === this.size) return r.arrayBuffer();
+        if (r.status !== 409 && r.ok) throw new Error('changed');
+      }
+      throw new Error('range');
+    } };
+  }
+}
 function renderCheck() {
-  const code = bookmarklet();
+  const T = LK[lang];
   $('#chkBody').innerHTML = `
-    <h2>${L.bmDeskH}</h2><ol class="steps">${L.bmDesk.map((s, k) => `<li><div>${esc(s)}${k === 0 ? `<div style="margin-top:10px"><a class="bm" id="bmLink" draggable="true">${icon('i-check')}<span>${L.bmName}</span></a></div>` : ''}</div></li>`).join('')}</ol>
-    <h2>${L.bmMobH}</h2><ol class="steps">${L.bmMob.map((s, k) => `<li><div>${esc(s)}${k === 0 ? `<pre class="code" id="bmCode"></pre><button class="go ghost" id="bmCopy" style="max-width:260px">${icon('i-copy')}<span>${L.copy}</span></button>` : ''}</div></li>`).join('')}</ol>
-    <h2>${L.bmWhat}</h2><p class="lead">${L.bmWhatL}</p>`;
-  const a = $('#bmLink'); a.href = code; a.onclick = e => { e.preventDefault(); toast(L.bmDesk[0]); };
-  $('#bmCode').textContent = code;
-  $('#bmCopy').onclick = async () => { try { await navigator.clipboard.writeText(code); $('#bmCopy span').textContent = L.copied; } catch (_) { const r = document.createRange(); r.selectNodeContents($('#bmCode')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+    <div class="card" style="animation:none"><div class="body">
+      <label class="fname" for="ttLink">${T.h}</label>
+      <div class="linkrow"><input id="ttLink" type="url" inputmode="url" dir="ltr" autocomplete="off" placeholder="${T.ph}">
+        <button class="go ghost" id="ttPaste">${icon('i-copy')}<span>${T.paste}</span></button></div>
+      <button class="go" id="ttGo">${icon('i-scan')}<span>${T.go}</span></button>
+      <p class="fmeta" style="margin-top:10px">${T.rights}</p>
+      <div id="ttOut"></div></div></div>
+    <details class="qa"><summary>${T.how}</summary><div>${esc(T.howT)}</div></details>
+    <details class="qa"><summary>${T.adv}</summary><div>
+      <ol class="steps">${L.bmDesk.map((s, k) => `<li><div>${esc(s)}${k === 0 ? `<div style="margin-top:10px"><a class="bm" id="bmLink" draggable="true">${icon('i-check')}<span>${L.bmName}</span></a></div>` : ''}</div></li>`).join('')}</ol>
+      <pre class="code" id="bmCode"></pre></div></details>`;
+  const code = bookmarklet(), a = $('#bmLink'); a.href = code; a.onclick = e => { e.preventDefault(); toast(L.bmDesk[0]); }; $('#bmCode').textContent = code;
+  const inp = $('#ttLink'), out = $('#ttOut');
+  $('#ttPaste').onclick = async () => { try { inp.value = (await navigator.clipboard.readText()).trim(); readLink(); } catch (_) { inp.focus(); } };
+  $('#ttGo').onclick = readLink; inp.onkeydown = e => { if (e.key === 'Enter') readLink(); };
+  async function readLink() {
+    const link = (inp.value.match(/https:\/\/\S+/) || [''])[0].replace(/[)\]}>.,]+$/, '');
+    if (!TT_RE.test(link)) { out.innerHTML = `<div class="result err">${T.bad}</div>`; return; }
+    out.innerHTML = `<p class="fmeta" style="margin-top:12px">${T.reading}</p>${busyBar()}`;
+    try {
+      const r = await fetch(PROXY + '/info?url=' + encodeURIComponent(link)), j = await r.json();
+      if (!r.ok || j.error) throw new Error(j.error || r.status);
+      const q = p => PROXY + p + '?dl=1&url=' + encodeURIComponent(link);
+      const mb = j.bitrate / 1e6;
+      out.innerHTML = `<div class="head" style="margin:14px -16px 0;border-top:1px solid var(--line)">
+          <div class="prev">${j.cover ? `<img alt="" style="width:100%;height:100%;object-fit:cover" referrerpolicy="no-referrer">` : icon('i-image')}</div>
+          <div><div class="fname"><bdi class="desc"></bdi></div><div class="fmeta">${T.by} <bdi class="au"></bdi></div>
+          <div class="facts num"><div class="fact"><b><bdi>${resName({ dispW: j.width, dispH: j.height })}</bdi></b><span>${L.res}</span><i></i></div>
+          <div class="fact"><b>${n2(mb, 1)}</b><span>${L.mbps}</span><i></i></div><div class="fact"><b>${fmtDur(j.duration)}</b><span>${L.dur}</span><i></i></div></div></div></div>
+        <div class="row"><a class="go" href="${vidURL(link, bestGear(j), 1)}">${icon('i-dl')}<span>${T.dl}</span></a>
+          <button class="go ghost" id="ttCheck">${icon('i-check')}<span>${T.check}</span></button></div>
+        <div class="row"><a class="go ghost" href="${q('/cover')}">${icon('i-image')}<span>${T.cover}</span></a>${j.music && j.music.url ? `<a class="go ghost" href="${q('/audio')}">${icon('i-mute')}<span>${T.audio}</span></a>` : ''}</div>
+        <div id="ttQ"></div>`;
+      out.querySelector('.desc').textContent = (j.desc || '').slice(0, 140); out.querySelector('.au').textContent = '@' + (j.author || '');
+      const img = out.querySelector('img'); if (img) img.src = PROXY + '/cover?url=' + encodeURIComponent(link);
+      $('#ttCheck').onclick = () => checkRemote(link, j);
+    } catch (e) { out.innerHTML = `<div class="result err">${T.fail}</div>`; }
+  }
+  async function checkRemote(link, j) {
+    const box = $('#ttQ'); box.innerHTML = `<p class="fmeta" style="margin-top:12px">${T.checking}</p>${busyBar()}`;
+    try {
+      const g = bestGear(j); let total = 0;
+      for (let k = 0; k < 4 && !total; k++) { const h = await fetch(vidURL(link, g), { headers: { Range: 'bytes=0-0' } }); if (h.ok) total = +((h.headers.get('content-range') || '').split('/')[1]); }
+      if (!total) throw new Error('size');
+      const st = await HDCore.load(new RemoteFile(link, total, g)), i = st.info;
+      const tail = !!(i.audio && i.audio.tailPatched), nul = !!i.nullPatched, good = tail || nul || i.timingPatched;
+      const rows = [[L.res, `${i.dispW}×${i.dispH}`], [L.fps, i.fps.toFixed(2)], [L.techK.codec, codecName(i.codec) + (i.bitDepth > 8 ? ' ' + i.bitDepth + '-bit' : '')], [L.techK.colour, i.hdr ? 'HDR · ' + i.hdr : 'SDR'], [L.mbps, (i.bitrate / 1e6).toFixed(1)], [L.size, fmtSize(total)], [T.tail, tail ? L.yes : L.no], [T.nul, nul ? L.yes : L.no]];
+      box.innerHTML = `<div class="result ${good ? '' : 'info'}">${good ? T.good : T.plain}</div><dl class="tech num">${rows.map(([k, v]) => `<dt>${k}</dt><dd><bdi>${v}</bdi></dd>`).join('')}</dl>` +
+        (j.variants && j.variants.length ? `<h3 style="margin-top:14px">${T.variants}</h3><dl class="tech num">${j.variants.map(v => `<dt><bdi>${esc(v.q || '')}</bdi></dt><dd><bdi>${(+v.w || 0)}×${(+v.h || 0)} · ${esc(v.codec || '')} · ${((+v.br || 0) / 1e6).toFixed(1)} Mbps</bdi></dd>`).join('')}</dl>` : '');
+    } catch (e) { box.innerHTML = `<div class="result err">${T.fail}</div>`; }
+  }
 }
 
 /* ================= ٦. مساعدة ================= */

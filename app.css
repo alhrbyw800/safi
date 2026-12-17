@@ -167,3 +167,12 @@ pre.code{direction:ltr;text-align:left;background:var(--sur2);border:1px solid v
 footer{max-width:1120px;margin:24px auto 0;padding:18px 16px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 @media (max-width:560px){.head{grid-template-columns:auto 1fr;gap:12px}.head .x{position:absolute;inset-inline-end:8px;top:8px}.card{position:relative}.prev{width:84px;height:132px}.prev.land{width:120px;height:76px}.fact b{font-size:20px}.facts{gap:8px 16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* أيقونة الحالة قبل كل نتيجة (بدل الإيموجي) */
+.result{display:flex;gap:10px;align-items:flex-start}
+.result::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;background:var(--okc);-webkit-mask:var(--ri) center/16px no-repeat,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:var(--ri) center/16px no-repeat exclude,linear-gradient(#000 0 0);--ri:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.result.err::before{background:var(--bad);--ri:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E")}
+.result.info{background:var(--sur2);border:1px solid var(--line)}
+.result.info::before{background:var(--mut);--ri:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 11v6M12 7h.01'/%3E%3C/svg%3E")}
+.result>div,.result>span{flex:1}
+.safe .z.crop{background:rgba(0,0,0,.55);outline:0}
+.linkrow{display:flex;gap:8px;margin-top:8px}.linkrow input{flex:1;border:1.5px solid var(--line);background:var(--sur2);border-radius:14px;padding:12px 14px;font-size:16px;color:var(--ink);text-align:left}.linkrow input:focus{border-color:var(--okc);outline:0}.linkrow .go{width:auto;margin-top:0;min-height:50px}
