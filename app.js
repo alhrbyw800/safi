@@ -44,7 +44,7 @@ const AR = {
   },
   pickTool: 'اختر أداة من فوق.', muteDone: '<b>جاهز.</b> شلت الصوت، والفيديو نفسه بالبايت.', movDone: '<b>جاهز.</b> صار MP4، والفيديو والصوت نفسهم.', movAlready: 'هذا الملف MP4 أصلاً، ما يحتاج تحويل.',
   frameSave: 'احفظ هالصورة', frameAt: 'اللحظة', noPlay: 'متصفحك ما يقدر يعرض ترميز هالمقطع. جرّب كروم أو سفاري الحديث.',
-  safeNote: 'المقاسات تقديرية من شكل تطبيق تيك توك، لأن تيك توك ما ينشر مقاسات رسمية. خل الوجوه والنص بعيد عن المناطق الحمراء.', phone: 'جوالك:', longCap: 'وصف طويل', cropped: p => `جوالك يقص ${p}٪ من أطراف مقطعك (المظلل).`, zCrop: '', flip: 'اعكس الجهة', zTop: 'أعلى الشاشة', zSide: 'الأزرار', zBottom: 'الاسم والوصف',
+  safeNote: 'هذا الجوال مقاساته تقديرية (تيك توك ما ينشر أرقام رسمية). المقاس الفعلي متوفر لجوال Redmi Note 13 Pro+.', safeExact: 'مقاس فعلي من لقطات شاشة حقيقية لتطبيق تيك توك العربي: الفيديو يملأ الشاشة بدون قص، والأزرار يسار، والوصف تحت الفيديو.', measured: 'مقاس فعلي', appEn: 'تطبيقي بالإنجليزي (الأزرار يمين)', phone: 'جوالك:', longCap: 'وصف طويل', cropped: p => `جوالك يقص ${p}٪ من أطراف مقطعك (المظلل).`, zCrop: '', flip: 'اعكس الجهة', zTop: 'أعلى الشاشة', zSide: 'الأزرار', zBottom: 'الاسم والوصف',
   bmName: 'صافي · فحص', bmDesk: ['اسحب الزر هذا لشريط المفضلة فوق.', 'افتح مقطعك على tiktok.com (صفحة المقطع نفسه).', 'اضغط «صافي · فحص» من المفضلة.'],
   bmMob: ['انسخ الكود تحت.', 'أضف أي صفحة للمفضلة، وعدّلها: سمّها «صافي فحص» والصق الكود مكان الرابط.', 'افتح مقطعك على tiktok.com بالمتصفح (مو التطبيق)، واكتب «صافي فحص» بشريط العنوان واختره.'],
   bmDeskH: 'على الكمبيوتر', bmMobH: 'على الجوال', copy: 'انسخ الكود', copied: 'تم النسخ',
@@ -117,7 +117,7 @@ const EN = {
   },
   pickTool: 'Pick a tool above.', muteDone: '<b>Done.</b> Audio removed; the video is byte-identical.', movDone: '<b>Done.</b> It’s an MP4 now; video and audio unchanged.', movAlready: 'This file is already MP4.',
   frameSave: 'Save this frame', frameAt: 'Moment', noPlay: 'Your browser can’t play this codec. Try a recent Chrome or Safari.',
-  safeNote: 'Sizes are estimated from the TikTok app layout; TikTok publishes no official numbers. Keep faces and text out of the red zones.', phone: 'Your phone:', longCap: 'Long caption', cropped: p => `Your phone crops ${p}% of your clip’s edges (shaded).`, zCrop: '', flip: 'Flip side', zTop: 'Top bar', zSide: 'Buttons', zBottom: 'Name & caption',
+  safeNote: 'This phone’s sizes are estimated (TikTok publishes no official numbers). Exact measurements are available for the Redmi Note 13 Pro+.', safeExact: 'Measured from real screenshots of the Arabic TikTok app: the video fills the screen uncropped, buttons on the left, caption below the video.', measured: 'measured', appEn: 'My app is in English (buttons on the right)', phone: 'Your phone:', longCap: 'Long caption', cropped: p => `Your phone crops ${p}% of your clip’s edges (shaded).`, zCrop: '', flip: 'Flip side', zTop: 'Top bar', zSide: 'Buttons', zBottom: 'Name & caption',
   bmName: 'SAFI · check', bmDesk: ['Drag this button to your bookmarks bar.', 'Open your post on tiktok.com (the video page itself).', 'Click “SAFI · check” in your bookmarks.'],
   bmMob: ['Copy the code below.', 'Bookmark any page, edit it: name it “safi check” and paste the code as its URL.', 'Open your post on tiktok.com in the browser (not the app), type “safi check” in the address bar and pick it.'],
   bmDeskH: 'On a computer', bmMobH: 'On a phone', copy: 'Copy code', copied: 'Copied',
@@ -451,6 +451,7 @@ function frameTool(file, o) {
 /* المنطقة الآمنة: نموذج لشاشة الجوال بالنقاط (pt). الفيديو يملأ المساحة بين شريط الحالة وشريط التطبيق السفلي
    ويُقص من الجوانب لو الشاشة أطول من ٩:١٦. الأزرار والوصف بمقاسات ثابتة بالنقاط، فنسبتها تختلف من جوال لجوال. */
 const PHONES = {
+  redmi: { n: 'Redmi Note 13 Pro+', exact: true, top: 7.15, railW: 13.1, railTop: 60.36, cap: 0.42 },   // مقاس من لقطات حقيقية ١٢٢٠×٢٧١٢ (١٧ ديسمبر ٢٠٢٦)
   ip15: { n: 'iPhone 15 / 16', w: 393, h: 852, top: 59, bar: 49 + 34 },
   ipmax: { n: 'iPhone Pro Max', w: 430, h: 932, top: 59, bar: 49 + 34 },
   ipse: { n: 'iPhone SE', w: 375, h: 667, top: 20, bar: 49 },
@@ -458,16 +459,22 @@ const PHONES = {
   and16: { n: 'Android 16:9', w: 360, h: 640, top: 24, bar: 52 },
 };
 function safeZones(ph, vw, vh, opt) {
+  if (ph.exact) {   // الفيديو هنا يملأ العرض بنسبة ٩:١٦ بدون قص، فالنسب تنطبق مباشرة
+    const left = !opt.en;
+    return { crop: [], cropPct: 0, z: [
+      { k: 'top', r: { l: 0, t: 0, w: 100, h: ph.top } },
+      { k: 'side', r: { l: left ? 0 : 100 - ph.railW, t: ph.railTop, w: ph.railW, h: 100 - ph.railTop } },
+      { k: 'bottom', r: { l: 0, t: 100 - (opt.longCap ? ph.cap + 4 : ph.cap), w: 100, h: opt.longCap ? ph.cap + 4 : ph.cap } } ] };
+  }
   const aw = ph.w, ah = ph.h - ph.top - ph.bar;            // مساحة عرض الفيديو بالنقاط
   const s = Math.max(aw / vw, ah / vh);                     // تكبير «يملأ ويقص»
   const cx = (vw - aw / s) / 2, cy = (vh - ah / s) / 2;     // المقصوص من كل جهة بالبكسل
   const R = (x, y, w, h) => ({ l: (cx + x / s) / vw * 100, t: (cy + y / s) / vh * 100, w: w / s / vw * 100, h: h / s / vh * 100 });
   const capH = opt.longCap ? 210 : 150, railW = 64, railTop = ah - 360;
-  const side = x => opt.flip ? x : aw - x;                  // الأزرار يمين، أو يسار لو اخترت العكس
-  const z = [
+    const z = [
     { k: 'top', r: R(0, 0, aw, 60) },
-    { k: 'side', r: R(opt.flip ? 4 : aw - railW - 4, railTop, railW, ah - railTop - 12) },
-    { k: 'bottom', r: R(opt.flip ? railW + 8 : 0, ah - capH, aw - railW - 8, capH) },
+    { k: 'side', r: R(opt.en ? aw - railW - 4 : 4, railTop, railW, ah - railTop - 12) },
+    { k: 'bottom', r: R(opt.en ? 0 : railW + 8, ah - capH, aw - railW - 8, capH) },
   ];
   const crop = [];
   if (cx > 0.5) crop.push({ l: 0, t: 0, w: cx / vw * 100, h: 100 }, { l: 100 - cx / vw * 100, t: 0, w: cx / vw * 100, h: 100 });
@@ -475,12 +482,12 @@ function safeZones(ph, vw, vh, opt) {
   return { z, crop, cropPct: Math.max(cx / vw, cy / vh) * 200 };
 }
 function safeTool(file, o) {
-  const opt = { ph: store.get('phone') || 'ip15', flip: false, longCap: false };
+  const opt = { ph: store.get('phone') || 'redmi', en: false, longCap: false };
   const v = videoFor(file, o, () => {
     o.innerHTML = '';
     const ctl = document.createElement('div'); ctl.className = 'sel';
-    ctl.innerHTML = `<label>${L.phone} <select class="ph">${Object.entries(PHONES).map(([k, p]) => `<option value="${k}" ${k === opt.ph ? 'selected' : ''}>${p.n}</option>`).join('')}</select></label>
-      <label><input type="checkbox" class="lc"> ${L.longCap}</label><label><input type="checkbox" class="fl"> ${L.flip}</label>`;
+    ctl.innerHTML = `<label>${L.phone} <select class="ph">${Object.entries(PHONES).map(([k, p]) => `<option value="${k}" ${k === opt.ph ? 'selected' : ''}>${p.n}${p.exact ? ' · ' + L.measured : ''}</option>`).join('')}</select></label>
+      <label><input type="checkbox" class="lc"> ${L.longCap}</label><label><input type="checkbox" class="fl"> ${L.appEn}</label>`;
     const wrap = document.createElement('div'); wrap.className = 'vbox';
     const s = document.createElement('div'); s.className = 'safe'; v.loop = true; v.play().catch(() => {});
     const layer = document.createElement('div'); layer.style.cssText = 'position:absolute;inset:0;pointer-events:none';
@@ -489,12 +496,12 @@ function safeTool(file, o) {
     const draw = () => {
       const r = safeZones(PHONES[opt.ph], v.videoWidth, v.videoHeight, opt), P = x => x.toFixed(2) + '%';
       const box = (b, cls, txt) => `<div class="${cls}" style="left:${P(b.l)};top:${P(b.t)};width:${P(b.w)};height:${P(b.h)}">${txt || ''}</div>`;
-      layer.innerHTML = r.crop.map(c => box(c, 'z crop')).join('') + r.z.map(x => box(x.r, 'z', L['z' + x.k[0].toUpperCase() + x.k.slice(1)])).join('');
-      note.innerHTML = (r.cropPct > 0.5 ? L.cropped(n2(r.cropPct, 1)) + ' ' : '') + L.safeNote;
+      layer.innerHTML = r.crop.map(c => box(c, 'z crop')).join('') + r.z.map(x => box(x.r, 'z', x.r.h < 3 ? '' : L['z' + x.k[0].toUpperCase() + x.k.slice(1)])).join('');
+      note.innerHTML = (r.cropPct > 0.5 ? L.cropped(n2(r.cropPct, 1)) + ' ' : '') + (PHONES[opt.ph].exact ? L.safeExact : L.safeNote);
     };
     ctl.querySelector('.ph').onchange = e => { opt.ph = e.target.value; store.set('phone', opt.ph); draw(); };
     ctl.querySelector('.lc').onchange = e => { opt.longCap = e.target.checked; draw(); };
-    ctl.querySelector('.fl').onchange = e => { opt.flip = e.target.checked; draw(); };
+    ctl.querySelector('.fl').onchange = e => { opt.en = e.target.checked; draw(); };
     draw(); wrap.append(s); o.append(ctl, wrap, note);
   });
 }
