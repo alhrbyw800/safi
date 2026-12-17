@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صافي · ارفع مقطعك بجودته الأصلية</title>
+<meta name="claude:search" content="صافي: أداة ويب لصناع المحتوى تجهّز مقطع الفيديو لتيك توك بجودته الأصلية، وتفحص جودته، وتنظّف الموقع وبيانات الجوال منه، كلها داخل الجهاز. عربي وإنجليزي، نهاري وليلي.">
+<meta name="description" content="صافي: جهّز مقطعك لتيك توك بأعلى جودة، وافحص جودته، ونظّف موقعك وبيانات جوالك منه. كل شي داخل جهازك، بدون رفع.">
+<meta name="theme-color" content="#EAF2F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081A23" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صافي">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="ncd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F7F91"/><stop offset=".5" stop-color="#6F4FBF"/><stop offset="1" stop-color="#A26C12"/></linearGradient>
+  <linearGradient id="nc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE9EE"/><stop offset=".35" stop-color="#DCEFF2"/><stop offset=".65" stop-color="#EFE3FA"/><stop offset="1" stop-color="#F4E6C4"/></linearGradient>
+  <symbol id="logo" viewBox="0 0 64 64"><rect x="10" y="8" width="26" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="3.5" opacity=".55"/><rect x="26" y="15" width="26" height="42" rx="6" style="fill:var(--lg)"/><path d="M35 28l11 8-11 8z" style="fill:var(--lgInk)"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></symbol>
+  <symbol id="i-bad" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.8"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.5M12 17h.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-safe" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M6 17h12M15 7v6"/></symbol>
+  <symbol id="i-studio" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></symbol>
+</defs></svg>
+
+<header class="top" id="top">
+  <div class="bar">
+    <a class="brand" href="#prep"><svg aria-hidden="true"><use href="#logo"/></svg><span data-i="name">صافي</span></a>
+    <nav class="tabs" data-i-aria="sections"></nav>
+    <div class="tools-top">
+      <button class="pill" id="installBtn" hidden><svg class="i"><use href="#i-install"/></svg><span data-i="install">ثبّته</span></button>
+      <button class="pill" id="langBtn"><bdi id="langLbl">EN</bdi></button>
+      <button class="pill" id="themeBtn"><svg class="i"><use id="themeIc" href="#i-auto"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="view" id="v-prep" aria-labelledby="h-prep">
+    <h1 id="h-prep" data-i="prepH">ارفع مقطعك على تيك توك بجودته الأصلية</h1>
+    <p class="lead" data-i="prepL"></p>
+    <div class="drop" data-target="prep" data-multi="1"></div>
+    <div id="prepList"></div>
+  </section>
+  <section class="view" id="v-inspect" aria-labelledby="h-inspect">
+    <h1 id="h-inspect" data-i="inspH"></h1>
+    <p class="lead" data-i="inspL"></p>
+    <div class="drop" data-target="inspect"></div>
+    <div id="inspectOut"></div>
+  </section>
+  <section class="view" id="v-clean" aria-labelledby="h-clean">
+    <h1 id="h-clean" data-i="cleanH"></h1>
+    <p class="lead" data-i="cleanL"></p>
+    <div class="drop" data-target="clean"></div>
+    <div id="cleanOut"></div>
+  </section>
+  <section class="view" id="v-tools" aria-labelledby="h-tools">
+    <h1 id="h-tools" data-i="toolsH"></h1>
+    <p class="lead" data-i="toolsL"></p>
+    <div class="grid" id="toolGrid"></div>
+    <div class="stage" id="toolStage"></div>
+  </section>
+  <section class="view" id="v-check" aria-labelledby="h-check">
+    <h1 id="h-check" data-i="chkH"></h1>
+    <p class="lead" data-i="chkL"></p>
+    <div id="chkBody"></div>
+  </section>
+  <section class="view" id="v-help" aria-labelledby="h-help">
+    <h1 id="h-help" data-i="helpH"></h1>
+    <div id="helpBody"></div>
+  </section>
+</main>
+
+<footer>
+  <span>© ٢٠٢٦ · <span data-i="dev">المطوّر وليد الحربي</span> · <span data-i="rights">جميع الحقوق محفوظة</span></span>
+  <span class="local"><svg class="i"><use href="#i-shield"/></svg><span data-i="localNote"></span></span>
+</footer>
+<nav class="bottom" data-i-aria="sections"></nav>
+
+<script src="hdcore.js"></script>
+<script src="tools.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

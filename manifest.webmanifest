@@ -1,0 +1,19 @@
+{
+  "name": "صافي · ارفع مقطعك بجودته الأصلية",
+  "short_name": "صافي",
+  "description": "جهّز مقطعك لتيك توك بأعلى جودة، وافحصه، ونظّف خصوصيته. داخل جهازك.",
+  "lang": "ar", "dir": "rtl",
+  "start_url": "./#prep", "scope": "./", "id": "./",
+  "display": "standalone",
+  "background_color": "#081A23", "theme_color": "#0B2230",
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "share_target": {
+    "action": "./share", "method": "POST", "enctype": "multipart/form-data",
+    "params": {"files": [{"name": "video", "accept": ["video/mp4", "video/quicktime", ".mp4", ".mov"]}]}
+  }
+}
